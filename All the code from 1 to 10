@@ -1,0 +1,604 @@
+     Creating a simple calculator application using  servlet.1
+               Index.html: 
+<html> 
+<head><title>Calculator App</title></head> 
+<body>  
+<form action="CalculatorServlet" >  
+Enter First Number <input type="text" name="txtN1" ><br>  
+Enter Second Number <input type="text" name="txtN2" ><br>  
+Select an Operation  
+<input type="radio" name="opr" value="+">ADDITION  
+<input type="radio" name="opr" value="-">SUBTRACTION  
+<input type="radio" name="opr" value="*">MULTIPLY  
+<input type="radio" name="opr" value="/">DIVIDE <br>  
+<input type="reset">  
+<input type="submit" value="Calculate" >  
+</form></body></html>
+         CalculatorServlet.java
+package mypack; 
+import java.io.IOException; 
+import java.io.PrintWriter; 
+import javax.servlet.ServletException; 
+import javax.servlet.http.HttpServlet; 
+import javax.servlet.http.HttpServletRequest; 
+import javax.servlet.http.HttpServletResponse; 
+public class CalculatorServlet extends HttpServlet { 
+ 
+    public void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException { 
+        response.setContentType("text/html;charset=UTF-8"); 
+        PrintWriter out = response.getWriter(); 
+         
+        out.println("<html><head><title>Servlet CalculatorServlet</title></head><body>");  
+        double n1 = Double.parseDouble(request.getParameter("txtN1"));  
+        double n2 = Double.parseDouble(request.getParameter("txtN2"));  
+        double result =0;  
+        String opr=request.getParameter("opr");  
+        if(opr.equals("+")) result=n1+n2;  
+        if(opr.equals("-")) result=n1-n2;  
+        if(opr.equals("*")) result=n1*n2;  
+        if(opr.equals("/")) result=n1/n2;  
+        out.println("<h1> Result = "+result);  
+        out.println("</body></html>"); 
+ 
+    } 
+}
+
+
+
+
+
+
+             Creating a login page using servlet.2
+                     Index.html
+<html> 
+<head><title>Login Form</title></head>  
+<form action="LoginServlet" >  
+Enter User ID<input type="text" name="txtId"><br>  
+Enter Password<input type="password" name="txtPass"><br>  
+<input type="reset"> 
+<input type="submit" value=" Click to Login " > 
+</form> 
+</html>
+                LoginServlet.java
+package mypack;  
+import java.io.*;  
+import javax.servlet.ServletException;  
+import javax.servlet.http.*;  
+public class LoginServlet extends HttpServlet {  
+public void doGet(HttpServletRequest request, HttpServletResponse response)  
+throws ServletException, IOException {  
+response.setContentType("text/html;charset=UTF-8");  
+PrintWriter out = response.getWriter();  
+out.println("<html><head><title>Servlet LoginServlet</title></head>");  
+String uname = request.getParameter("txtId");  
+String upass = request.getParameter("txtPass");  
+if(uname.equals("admin") && upass.equals("12345")){  
+out.println("<body bgcolor=blue >");  
+out.println("<h1> Welcome !!! "+uname+"</h1>");  
+}  
+else{  
+out.println("<body bgcolor=red >");out.println("<h1> Login Fail !!! </h1>");  
+}  
+out.println("</body></html>"); 
+ 
+ 
+
+}   }
+
+
+
+
+
+               Creating a registration servlet in java using JDBC.3
+                             Index.html
+<html><head><title>Registration Page</title></head>  
+<body>  
+<form action="RegisterServlet" >  
+<H1>Welcome to Registration page</H1>  
+Enter User Name <input type="text" name="txtUid"><br>  
+Enter Password <input type="password" name="txtPass"><br>  
+Enter Email <input type="text" name="txtEmail" ><br>  
+Enter Country <input type="text" name="txtCon" ><br>  
+<input type="reset" ><input type="submit" value="REGISTER" >  
+</form>  
+</body>  
+</html> 
+                         RegisterServlet
+package mypack;  
+import java.io.*;  
+import java.sql.*;  
+import javax.servlet.*;  
+import javax.servlet.http.*;  
+public class RegisterServlet extends HttpServlet {  
+public void doGet(HttpServletRequest request, HttpServletResponse response)  
+throws ServletException, IOException {  
+response.setContentType("text/html;charset=UTF-8");  
+PrintWriter out = response.getWriter();  
+String id = request.getParameter("txtUid");  
+String ps = request.getParameter("txtPass");  
+String em = request.getParameter("txtEmail");  
+String co = request.getParameter("txtCon"); try{  
+Class.forName("org.apache.derby.jdbc.ClientDriver"); 
+Connection con = DriverManager.getConnection("jdbc:derby://localhost:1527/employee","root","root"); 
+PreparedStatement pst = con.prepareStatement("insert into DATA values(?,?,?,?)");  
+pst.setString(1,id);  
+pst.setString(2,ps);  
+pst.setString(3,em);  
+pst.setString(4,co);  
+int row = pst.executeUpdate();  
+out.println("<h1>"+row+ " Inserted Succesfullyyyyy");  
+}catch(Exception e){out.println(e);}  
+} } 
+
+
+
+
+
+                Implementing Request Dispatcher Interface using servlet.4
+                                 Index.html
+<html><head><title>Login Form</title></head>  
+<form action="LoginServlet" >  
+Enter User ID<input type="text" name="txtId"><br>  
+Enter Password<input type="password" name="txtPass"><br>  
+<input type="reset" value="click to Reset">  
+<input type="submit" value=" Click to Login " >  
+</form>  
+</html> 
+                               LoginServlet.java
+package mypack;  
+import java.io.IOException;  
+import java.io.PrintWriter;  
+import javax.servlet.ServletException;  
+import javax.servlet.http.HttpServlet;  
+import javax.servlet.http.HttpServletRequest; 
+import javax.servlet.http.HttpServletResponse;  
+import javax.servlet.RequestDispatcher;  
+public class LoginServlet extends HttpServlet {  
+public void doGet(HttpServletRequest request, HttpServletResponse response)  
+        throws ServletException, IOException {  
+response.setContentType("text/html;charset=UTF-8");  
+PrintWriter out = response.getWriter();  
+out.println("<html><head>");  
+out.println("<title>Servlet LoginServlet</title></head>");  
+String uname = request.getParameter("txtId");  
+String upass = request.getParameter("txtPass");  
+if(uname.equals("admin") && upass.equals("king")){  
+RequestDispatcher rd = request.getRequestDispatcher("WelcomeServlet");  
+rd.forward(request, response);  
+
+}  
+else{  
+out.println("<body bgcolor=red >"); 
+out.println("<h1> Login Fail !!! </h1>");  
+RequestDispatcher rd = request.getRequestDispatcher("index.html");  
+rd.include(request, response);  
+}  
+out.println("</body>");  
+out.println("</html>");   
+}  
+}
+                             WelcomeServlet.java
+package mypack;
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+public class WelcomeServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        out.println("<html>");
+        out.println("<head><title>Welcome Page</title></head>");
+        out.println("<body bgcolor='blue' style='color:white; text-align:center;'>");
+        out.println("<h1>Login Successful!</h1>");
+        out.println("<h2>Welcome, " + request.getParameter("txtId") + "!</h2>");
+        out.println("</body>");
+        out.println("</html>");
+    }
+}
+
+
+
+
+
+
+
+                Displaying the use of cookies using servlet for tracking the number of visits.5
+                                         index.html:
+<html> 
+<head><title>Cookie Demo</title></head> 
+<body> 
+<form action="Page1" > 
+Enter Your Name <input type="text" name="txtName"><br> 
+<input type="submit" value="~~~ Click to Enter ~~~"> 
+</form> 
+</body> 
+</html>
+                                         Page1.java
+package mypack;
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Cookie; 
+public class Page1 extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response) 
+        throws ServletException, IOException { 
+response.setContentType("text/html;charset=UTF-8"); 
+PrintWriter out = response.getWriter(); 
+out.println("<html><head><title>Page1</title></head>"); 
+out.println("<body bgcolor=pink >"); 
+String uname = request.getParameter("txtName");
+out.println("<h1>~~~ Welcome "+uname+"</h1>"); 
+Cookie ck1 = new Cookie("username", uname); 
+Cookie ck2 = new Cookie("visit","1"); 
+response.addCookie(ck1); 
+response.addCookie(ck2); 
+out.println("<h1><a href=Page2 >Click to visit Page 2 </a></h1>"); 
+out.println("</body>"); 
+out.println("</html>"); 
+}   }
+                                        Page2.java
+package mypack;  
+import java.io.*;  
+import javax.servlet.ServletException;  
+import javax.servlet.http.*;  
+public class Page2 extends HttpServlet {  
+public void doGet(HttpServletRequest request, HttpServletResponse response)  
+throws ServletException, IOException {  
+response.setContentType("text/html;charset=UTF-8");  
+PrintWriter out = response.getWriter();  
+out.println("<html><head><title>Page2</title></head>");  
+out.println("<body bgcolor=yellow >");  
+Cookie [] ck = request.getCookies();  
+for(int i=0;i<ck.length;i++){  
+if(ck[i].getName().equals("visit")){  
+int count = Integer.parseInt(ck[i].getValue())+1; 
+out.println("<h1>Visit No : "+count+"</h1>");  
+ck[i] = new Cookie("visit",count+"");  
+response.addCookie(ck[i]);  
+}  
+else {  
+out.println(ck[i].getName()+ " = "+ck[i].getValue());  
+}  
+} 
+out.println("</body>");  
+out.println("</html>");  
+} }
+
+
+
+
+
+
+                     Create a servlet application to download a file.6
+                                 Index.html
+<html> 
+<head><title>File Upload & Download</title></head> 
+<body> 
+<h1>Upload a File</h1> 
+<form action="UploadServlet" method="post" enctype="multipart/form-data"> 
+Select File: <input type="file" name="f1"><br> 
+Destination Folder: <input type="text" value="C:\temp" name="destination"><br> 
+<input type="submit" value="Upload File"> 
+</form> 
+<hr> 
+<h1>Download a File</h1> 
+<form action="DownloadServlet" method="get"> 
+Enter File Path: <input type="text" name="filepath" value="C:\Users\Manish\OneDrive\Desktop\test.html"><br> 
+<input type="submit" value="Download File"> 
+</form> 
+</body> 
+</html>
+                                    UploadServlet.java
+package mypack; 
+import java.io.*; 
+import javax.servlet.*; 
+import javax.servlet.annotation.MultipartConfig; 
+import javax.servlet.http.*; 
+@MultipartConfig 
+public class UploadServlet extends HttpServlet { 
+    public void doPost(HttpServletRequest req, HttpServletResponse res) 
+            throws IOException, ServletException { 
+        res.setContentType("text/html;charset=UTF-8"); 
+        PrintWriter out = res.getWriter(); 
+        String path = req.getParameter("destination"); 
+        Part filePart = req.getPart("f1"); 
+        String filename = filePart.getSubmittedFileName(); 
+        try (InputStream is = filePart.getInputStream(); 
+             OutputStream os = new FileOutputStream(new File(path, filename))) { 
+            byte[] buffer = new byte[1024]; 
+            int bytesRead; 
+            while ((bytesRead = is.read(buffer)) != -1) { 
+                os.write(buffer, 0, bytesRead); 
+            } 
+            out.println("<h1>File uploaded successfully: " + filename + "</h1>"); 
+            out.println("<p>Saved at: " + path + "</p>"); 
+        } catch (Exception e) { 
+            out.println("<h1>Error: " + e.getMessage() + "</h1>"); 
+        } 
+    } 
+}
+
+
+
+
+               Develop simple servlet question answer application using database.7
+                                    index.html
+<html><head><title>Quiz Application</title></head> 
+<body> 
+<h1>Welcome to Quiz Servlet</h1> 
+<h1><a href="QuizServlet" >CLICK TO START QUIZ</a></h1> 
+</body> 
+</html>
+                                      Mysql(page entry):
+INSERT INTO DATA VALUES('001','What is the capital of India??','NewDelhi','Kolkata','Chennai','Mumbai','New Delhi'); 
+INSERT INTO DATA VALUES('002','Who was the First President of India??','Dr. Rajendra Prasad','Dr. S.Radhakrishnan','Ram Nath Kovind','V. V. Giri','Dr. Rajendra Prasad'); 
+INSERT INTO DATA VALUES('003','What is ORM','Object Ratio Mean','Object Rotation Measure','ObjectRelation Mapping','Oracle Request Management','Object Relation Mapping'); 
+INSERT INTO DATA VALUES('004','Unit of Energy is ___','Dozon','Kilo Meter ','Joul','Hertz','Joul'); 
+INSERT INTO DATA VALUES('005',' --- is the smallest memory unit.','bit','byte','Kilo Byte','Giga Byte','bit'); 
+                                   QuizServlet.java
+package mypack; 
+import java.io.*; 
+import java.sql.*;
+import javax.servlet.*; 
+import javax.servlet.http.*; 
+public class QuizServlet extends HttpServlet { 
+    public void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException { 
+        response.setContentType("text/html;charset=UTF-8"); 
+        PrintWriter out = response.getWriter(); 
+        out.println("<form action=ShowResult >"); 
+        try { 
+            Class.forName("org.apache.derby.jdbc.ClientDriver"); 
+            Connection con = DriverManager.getConnection("jdbc:derby://localhost:1527/quiz","root","root"); 
+            Statement stmt = con.createStatement(); 
+            ResultSet res = stmt.executeQuery("select * from DATA"); 
+            out.println("<table border=1 >"); 
+            int qno=0; 
+            while(res.next()){ 
+                qno++; 
+                out.println("<tr><td>"+res.getString(1)+"</td>"); 
+                out.println("<td>"+res.getString(2)+"</td></tr>"); 
+                out.println("<tr><td><input type='radio' name='"+qno+"' value='"+res.getString(3)+"'></td><td>"+res.getString(3)+"</td></tr>"); 
+                out.println("<tr><td><input type='radio' name='"+qno+"' value='"+res.getString(4)+"'></td><td>"+res.getString(4)+"</td></tr>"); 
+                out.println("<tr><td><input type='radio' name='"+qno+"' value='"+res.getString(5)+"'></td><td>"+res.getString(5)+"</td></tr>"); 
+                out.println("<tr><td><input type='radio' name='"+qno+"' value='"+res.getString(6)+"'></td><td>"+res.getString(6)+"</td></tr>"); 
+            } 
+        }catch(Exception e){
+            out.println(e);
+        } 
+        out.println("</table>"); 
+        out.println("<input type='reset' >"); 
+        out.println("<input type='submit' value='SUBMIT' >"); 
+        out.println("</form>"); 
+    } 
+}
+                                       ShowResult
+package mypack; 
+import java.io.*; 
+import java.sql.*; 
+import javax.servlet.*; 
+import javax.servlet.http.*; 
+public class ShowResult extends HttpServlet { 
+public void doGet(HttpServletRequest request, HttpServletResponse response) 
+throws ServletException, IOException { 
+response.setContentType("text/html;charset=UTF-8"); 
+PrintWriter out = response.getWriter(); 
+try { 
+Class.forName("org.apache.derby.jdbc.ClientDriver"); 
+Connection con = DriverManager.getConnection("jdbc:derby://localhost:1527/Quiz","root","root"); 
+Statement stmt = con.createStatement(); 
+ResultSet res = stmt.executeQuery("select ans from DATA"); 
+int count =0, qno=0; 
+while(res.next()){ 
+if(res.getString(1).equals(request.getParameter(""+(++qno)))) 
+{ count++; 
+out.println("<h1>Correct </h1>"); 
+} 
+else { 
+out.println("<h1>Incorrect </h1>"); 
+} 
+} 
+out.println("<h1>Your Score is "+count+" </h1>"); 
+}catch(Exception e){out.println(e);} 
+}   
+}
+
+
+
+
+               Develop a simple JSP application to display implicit objects of various types.8
+                                                 Jsp_page.jsp
+<html>  
+<head>  
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">  
+</head>  
+<body>  
+<h1>Use of Intrinsic Objects in JSP</h1>  
+<h1>Request Object </h1>  
+Query String: <%=request.getQueryString() %><br>  
+Context Path: <%=request.getContextPath() %><br>  
+Remote Host: <%=request.getRemoteHost() %><br>  
+<h1>Response Object </h1>  
+Character Encoding Type: <%=response.getCharacterEncoding() %><br>  
+ Content Type:  <%=response.getContentType() %><br>  
+ Locale:  <%=response.getLocale() %><br>  
+<h1>Session Object </h1>  
+ID: <%=session.getId() %><br>  
+Creation Time: <%=new java.util.Date(session.getCreationTime()) %><br>  
+Last Access Time: <%=new java.util.Date(session.getLastAccessedTime()) %><br>  
+</body>  
+</html> 
+
+
+
+                 Develop a JSP application to pass values from one page to another using validation.9
+                                                 Index.html: 
+<html> 
+<head><title>User Information Page</title></head> 
+<body> 
+<form action="Validate.jsp" method="post"> 
+Enter Your Name: <input type="text" name="name"><br> 
+Enter Your Age: <input type="text" name="age"><br> 
+Select Hobbies:  
+<input type="checkbox" name="hob" value="Singing">Singing 
+<input type="checkbox" name="hob" value="Reading">Reading Books 
+<input type="checkbox" name="hob" value="Football">Playing Football<br> 
+Enter E-mail: <input type="text" name="email"><br> 
+Select Gender: 
+<input type="radio" name="gender" value="male">Male 
+<input type="radio" name="gender" value="female">Female 
+<input type="radio" name="gender" value="other">Other<br> 
+<input type="submit" value="Submit Form"> 
+</form> 
+</body> 
+</html>
+                                                 Validate.jsp(do not write mypack):
+<html> 
+<head><title>Validation Page</title></head> 
+<body> 
+<h1>Validation Page</h1> 
+<jsp:useBean id="obj" scope="request" class="mypack.CheckerBean" > 
+<jsp:setProperty name="obj" property="*"/> 
+</jsp:useBean> 
+<% 
+if (obj.validate()) { 
+%> 
+<jsp:forward page="Successful.jsp"/> 
+<% 
+} else { 
+%> 
+<jsp:include page="index.html"/> 
+<div style="color:red;"> 
+<%=obj.getError() %> 
+</div> 
+<% 
+} 
+%> 
+</body> 
+</html>
+                                                     Successful.jsp(do not write mypack):
+<html> 
+<head><title>Success Page</title></head> 
+<body> 
+<h1>Form Submitted Successfully   
+</h1> 
+<jsp:useBean id="obj" scope="request" class="mypack.CheckerBean" /> 
+<p><b>Name:</b> <%=obj.getName()%></p> 
+<p><b>Age:</b> <%=obj.getAge()%></p> 
+<p><b>Email:</b> <%=obj.getEmail()%></p> 
+<p><b>Gender:</b> <%=obj.getGender()%></p> 
+<p><b>Hobbies:</b> 
+<% 
+String[] hobbies = obj.getHob(); 
+if (hobbies != null) { 
+for (String h : hobbies) { 
+out.print(h + " "); 
+} 
+} else { 
+out.print("None"); 
+} 
+%> 
+</p> 
+</body> 
+</html> 
+                                                        CheckerBean.java(SessionBean):
+package mypack; 
+public class CheckerBean { 
+private String name, age, hob[], email, gender, error; 
+public CheckerBean() { 
+error = ""; 
+} 
+// setters 
+public void setName(String n) { name = n; } 
+public void setAge(String a) { age = a; } 
+public void setHob(String[] h) { hob = h; }  // multiple hobbies 
+public void setEmail(String e) { email = e; } 
+    public void setGender(String g) { gender = g; } 
+    public void setError(String e) { error = e; } 
+ 
+    // getters 
+    public String getName() { return name; } 
+    public String getAge() { return age; } 
+    public String[] getHob() { return hob; } 
+    public String getEmail() { return email; } 
+    public String getGender() { return gender; } 
+    public String getError() { return error; } 
+ 
+    // validation 
+    public boolean validate() { 
+        boolean res = true; 
+        error = "";  // reset before validating 
+ 
+        if (name == null || name.trim().equals("")) { 
+            error += "<br>Enter Name"; 
+            res = false; 
+        } 
+ 
+        if (age == null || !age.matches("\\d+")) { 
+            error += "<br>Enter Valid Age"; 
+            res = false; 
+        } else if (Integer.parseInt(age) < 1 || Integer.parseInt(age) > 120) { 
+            error += "<br>Age Invalid"; 
+            res = false; 
+        } 
+ 
+        if (email == null || !email.matches("^.+@.+\\..+$")) { 
+            error += "<br>Enter Valid Email"; 
+            res = false; 
+        } 
+ 
+        if (gender == null) { 
+            error += "<br>Select Gender"; 
+            res = false; 
+        } 
+ 
+        return res; 
+    } 
+}
+
+
+
+
+
+    Develop simple EJB application to demonstrate Servlet Hit count using Singleton Session Beans.10 
+                                       ServletClient.java
+ package mypack; 
+import ejb.CountServletHitBean; 
+import java.io.IOException; 
+import java.io.PrintWriter; 
+import javax.ejb.EJB; 
+import javax.servlet.ServletException; 
+import javax.servlet.annotation.WebServlet; 
+import javax.servlet.http.HttpServlet; 
+import javax.servlet.http.HttpServletRequest; 
+import javax.servlet.http.HttpServletResponse; 
+ 
+@WebServlet(name="ServletClient",urlPatterns={"/ServletClient"}) 
+public class ServletClient extends HttpServlet { 
+    @EJB CountServletHitBean obj; 
+    @Override 
+    protected void service(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException { 
+        response.setContentType("text/html;charset=UTF-8"); 
+        PrintWriter out = response.getWriter(); 
+        out.println("<b>Number of times this SErvlet is accessed</b>"+obj.getCount());
+       }
+}
+                           CountServletHitBean.java(SessionBean)
+package ejb; 
+import javax.ejb.Singleton;  
+@Singleton 
+public class CountServletHitBean { 
+private int hitCount; 
+public synchronized int getCount(){ 
+    return hitCount++; 
+} 
+}
